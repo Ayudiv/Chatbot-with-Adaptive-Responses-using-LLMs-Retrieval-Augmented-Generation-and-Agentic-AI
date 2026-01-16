@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
 
 function App() {
+  const [message, setMessage] = useState("");
+  const [response, setResponse] = useState("");
+
+  const sendMessage = async () => {
+    const res = await fetch("http://localhost:8082/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: message
+    });
+
+    const data = await res.text();
+    setResponse(data);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "40px" }}>
+      <h2>Adaptive AI Chatbot</h2>
+
+      <textarea
+        rows="4"
+        cols="60"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        placeholder="Ask something..."
+      />
+
+      <br /><br />
+
+      <button onClick={sendMessage}>Send</button>
+
+      <h3>Response:</h3>
+      <pre>{response}</pre>
     </div>
   );
 }
