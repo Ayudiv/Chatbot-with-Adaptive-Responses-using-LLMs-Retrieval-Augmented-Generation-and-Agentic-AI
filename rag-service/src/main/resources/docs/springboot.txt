@@ -1,0 +1,9 @@
+Spring Boot is a Java-based framework designed to simplify the development of stand-alone, production-ready applications.
+
+Key features of Spring Boot include:
+- Auto-configuration to reduce boilerplate code
+- Embedded servers like Tomcat and Jetty
+- Production-ready features such as metrics, health checks, and externalized configuration
+- Opinionated defaults to speed up development
+
+Spring Boot is commonly used in microservices architectures.
